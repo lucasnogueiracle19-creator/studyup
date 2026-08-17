@@ -7,5 +7,12 @@
   "background_color": "#f4f6fb",
   "theme_color": "#5b5bd6",
   "orientation": "portrait",
-  "lang": "pt-BR"
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
