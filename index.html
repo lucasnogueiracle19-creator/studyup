@@ -1,0 +1,2281 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyUp</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        header {
+            background: linear-gradient(135deg, #5b5bd6, #7b61ff);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 34px;
+            margin-bottom: 6px;
+        }
+
+        nav {
+            background: white;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            overflow-x: auto;
+        }
+
+        nav button {
+            border: none;
+            background: transparent;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        nav button:hover,
+        nav button.active {
+            background: #eeeeff;
+            color: #5b5bd6;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .welcome {
+            background: linear-gradient(135deg, #5b5bd6, #7b61ff);
+            color: white;
+        }
+
+        .welcome h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 32px;
+            color: #5b5bd6;
+            margin-bottom: 5px;
+        }
+
+        .progress {
+            height: 16px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #5b5bd6;
+            transition: 0.4s;
+        }
+
+        /* RANK */
+
+        .rank-box {
+            margin-top: 15px;
+        }
+
+        .rank-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .rank-title strong {
+            color: #5b5bd6;
+        }
+
+        .rank-bar {
+            position: relative;
+            height: 18px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .rank-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #5b5bd6, #9b6cff);
+            border-radius: 20px;
+            transition: 0.5s;
+        }
+
+        .rank-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        button.primary {
+            border: none;
+            background: #5b5bd6;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        button.primary:hover {
+            background: #4545b8;
+        }
+
+        button.danger {
+            border: none;
+            background: #ff5c5c;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button.success {
+            border: none;
+            background: #32b768;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button.secondary {
+            border: none;
+            background: #eeeeff;
+            color: #5b5bd6;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .task.done {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        .task-info {
+            flex: 1;
+        }
+
+        .task-info small {
+            color: #777;
+        }
+
+        /* MATÉRIAS */
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .subject-card {
+            background: #fafaff;
+            border: 1px solid #e8e8ff;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .subject-card h3 {
+            color: #5b5bd6;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .subject-notes {
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 12px;
+            white-space: pre-wrap;
+            color: #555;
+            min-height: 50px;
+        }
+
+        .photo-area {
+            margin-top: 15px;
+        }
+
+        .photo-area img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: contain;
+            background: #eee;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .photo-placeholder {
+            padding: 25px;
+            text-align: center;
+            background: #f0f0f5;
+            border-radius: 10px;
+            color: #777;
+            margin-top: 10px;
+        }
+
+        /* TIMER */
+
+        .timer {
+            text-align: center;
+        }
+
+        #timerDisplay {
+            font-size: 70px;
+            font-weight: bold;
+            color: #5b5bd6;
+            margin: 20px 0;
+        }
+
+        /* QUIZ */
+
+        .quiz-question {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-option {
+            width: 100%;
+            padding: 15px;
+            margin: 7px 0;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .quiz-option:hover {
+            background: #f0f0ff;
+        }
+
+        #quizResult {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+        }
+
+        .notification-box {
+            background: #f7f7ff;
+            border: 1px solid #e5e5ff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            padding: 30px;
+        }
+
+        @media (max-width: 700px) {
+
+            .grid,
+            .subject-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                justify-content: flex-start;
+            }
+
+            #timerDisplay {
+                font-size: 50px;
+            }
+
+            .task {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .rank-labels {
+                font-size: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<header>
+
+    <h1>📚 StudyUp</h1>
+
+    <p>Seu companheiro de estudos</p>
+
+</header>
+
+
+<nav>
+
+    <button class="active" onclick="showPage('home', this)">
+        🏠 Início
+    </button>
+
+    <button onclick="showPage('tasks', this)">
+        📝 Tarefas
+    </button>
+
+    <button onclick="showPage('subjects', this)">
+        📚 Matérias
+    </button>
+
+    <button onclick="showPage('focus', this)">
+        ⏱️ Foco
+    </button>
+
+    <button onclick="showPage('quiz', this)">
+        🧠 Quiz
+    </button>
+
+</nav>
+
+
+<main>
+
+
+<!-- ================= INÍCIO ================= -->
+
+<section id="home" class="page active">
+
+    <div class="card welcome">
+
+        <h2>Olá, estudante! 👋</h2>
+
+        <p>
+            Organize seus estudos e alcance seus objetivos.
+        </p>
+
+    </div>
+
+
+    <div class="grid">
+
+        <div class="card stat">
+
+            <h3 id="xpDisplay">
+                0
+            </h3>
+
+            <p>⚡ XP</p>
+
+        </div>
+
+
+        <div class="card stat">
+
+            <h3 id="taskCount">
+                0
+            </h3>
+
+            <p>📝 Tarefas</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- RANK -->
+
+    <div class="card">
+
+        <div class="rank-title">
+
+            <h2>🏆 Seu Rank</h2>
+
+            <strong id="rankName">
+                Iniciante
+            </strong>
+
+        </div>
+
+
+        <div class="rank-box">
+
+            <div class="rank-bar">
+
+                <div
+                    class="rank-fill"
+                    id="rankFill">
+                </div>
+
+            </div>
+
+
+            <div class="rank-labels">
+
+                <span>Iniciante</span>
+
+                <span>Novato</span>
+
+                <span>Profissional</span>
+
+                <span>Mestre</span>
+
+                <span>Gênio</span>
+
+            </div>
+
+        </div>
+
+
+        <p style="margin-top:15px; color:#666;">
+
+            <span id="rankXP">
+                0
+            </span>
+            XP para o próximo nível.
+
+        </p>
+
+    </div>
+
+
+    <!-- PROGRESSO -->
+
+    <div class="card">
+
+        <h2>
+            📊 Progresso das tarefas
+        </h2>
+
+        <p style="margin-top:10px">
+
+            <span id="progressText">
+                0
+            </span>% concluído
+
+        </p>
+
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                id="progressBar">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PRÓXIMA TAREFA -->
+
+    <div class="card">
+
+        <h2>
+            🎯 Próxima tarefa
+        </h2>
+
+        <div id="nextTask">
+
+            <p class="empty">
+                Você não possui tarefas.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- NOTIFICAÇÕES -->
+
+    <div class="card">
+
+        <h2>
+            🔔 Notificações
+        </h2>
+
+        <p style="margin-top:10px">
+
+            Receba avisos sobre suas tarefas.
+
+        </p>
+
+
+        <div class="notification-box">
+
+            <p id="notificationStatus">
+                Verificando suporte...
+            </p>
+
+
+            <button
+                class="primary"
+                onclick="requestNotifications()">
+
+                🔔 Ativar notificações
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= TAREFAS ================= -->
+
+<section id="tasks" class="page">
+
+    <div class="card">
+
+        <h2>
+            📝 Adicionar tarefa
+        </h2>
+
+
+        <label>
+            Nome da tarefa
+        </label>
+
+        <input
+            type="text"
+            id="taskName"
+            placeholder="Ex: Estudar matemática">
+
+
+        <label>
+            Matéria
+        </label>
+
+        <select id="taskSubject">
+
+            <option value="">
+                Selecione uma matéria
+            </option>
+
+        </select>
+
+
+        <label>
+            Data de entrega
+        </label>
+
+        <input
+            type="date"
+            id="taskDate">
+
+
+        <button
+            class="primary"
+            onclick="addTask()">
+
+            ➕ Adicionar tarefa
+
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            📋 Minhas tarefas
+        </h2>
+
+        <div id="taskList"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= MATÉRIAS ================= -->
+
+<section id="subjects" class="page">
+
+
+    <div class="card">
+
+        <h2>
+            📚 Minhas matérias
+        </h2>
+
+        <p style="margin-top:8px;color:#666">
+
+            Crie suas próprias matérias e organize
+            anotações e fotos do quadro.
+
+        </p>
+
+
+        <label>
+            Nome da matéria
+        </label>
+
+        <input
+            type="text"
+            id="subjectName"
+            placeholder="Ex: Matemática">
+
+
+        <button
+            class="primary"
+            onclick="addSubject()">
+
+            ➕ Adicionar matéria
+
+        </button>
+
+    </div>
+
+
+    <div
+        id="subjectList"
+        class="subject-grid">
+    </div>
+
+
+</section>
+
+
+
+<!-- ================= FOCO ================= -->
+
+<section id="focus" class="page">
+
+    <div class="card timer">
+
+        <h2>
+            ⏱️ Modo Foco
+        </h2>
+
+        <p style="margin-top:10px">
+
+            Estude por 25 minutos sem distrações.
+
+        </p>
+
+
+        <div id="timerDisplay">
+            25:00
+        </div>
+
+
+        <button
+            class="primary"
+            onclick="startTimer()">
+
+            ▶️ Começar
+
+        </button>
+
+
+        <button
+            class="primary"
+            onclick="pauseTimer()">
+
+            ⏸️ Pausar
+
+        </button>
+
+
+        <button
+            class="primary"
+            onclick="resetTimer()">
+
+            🔄 Reiniciar
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= QUIZ ================= -->
+
+<section id="quiz" class="page">
+
+    <div class="card">
+
+        <h2>
+            🧠 Quiz
+        </h2>
+
+
+        <div id="quizArea">
+
+            <p class="quiz-question">
+
+                Qual é o resultado de 5 × 6?
+
+            </p>
+
+
+            <button
+                class="quiz-option"
+                onclick="answerQuiz(false)">
+
+                A) 20
+
+            </button>
+
+
+            <button
+                class="quiz-option"
+                onclick="answerQuiz(true)">
+
+                B) 30
+
+            </button>
+
+
+            <button
+                class="quiz-option"
+                onclick="answerQuiz(false)">
+
+                C) 35
+
+            </button>
+
+
+            <button
+                class="quiz-option"
+                onclick="answerQuiz(false)">
+
+                D) 25
+
+            </button>
+
+
+            <div id="quizResult"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+    <p>
+        📚 StudyUp — Estude melhor, organize sua rotina.
+    </p>
+
+</footer>
+
+
+
+<script>
+
+
+/* =====================================================
+   DADOS
+===================================================== */
+
+
+let tasks =
+    JSON.parse(
+        localStorage.getItem("studyupTasks")
+    ) || [];
+
+
+let subjects =
+    JSON.parse(
+        localStorage.getItem("studyupSubjects")
+    ) || [];
+
+
+let xp =
+    Number(
+        localStorage.getItem("studyupXP")
+    ) || 0;
+
+
+
+function saveData() {
+
+    localStorage.setItem(
+        "studyupTasks",
+        JSON.stringify(tasks)
+    );
+
+
+    localStorage.setItem(
+        "studyupSubjects",
+        JSON.stringify(subjects)
+    );
+
+
+    localStorage.setItem(
+        "studyupXP",
+        xp
+    );
+
+}
+
+
+
+/* =====================================================
+   NAVEGAÇÃO
+===================================================== */
+
+
+function showPage(pageId, button) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page => {
+
+            page.classList.remove("active");
+
+        });
+
+
+    document
+        .getElementById(pageId)
+        .classList.add("active");
+
+
+    document
+        .querySelectorAll("nav button")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+
+    updateDashboard();
+
+}
+
+
+
+/* =====================================================
+   RANK
+===================================================== */
+
+
+function updateRank() {
+
+    let rank = "Iniciante";
+
+    let progress = 0;
+
+    let nextXP = 100;
+
+
+    /*
+        Iniciante: 0
+        Novato: 100
+        Profissional: 300
+        Mestre: 600
+        Gênio: 1000
+    */
+
+
+    if (xp >= 1000) {
+
+        rank = "Gênio";
+
+        progress = 100;
+
+        nextXP = 0;
+
+    }
+
+    else if (xp >= 600) {
+
+        rank = "Mestre";
+
+        progress =
+            ((xp - 600) / 400) * 100;
+
+        nextXP =
+            1000 - xp;
+
+    }
+
+    else if (xp >= 300) {
+
+        rank = "Profissional";
+
+        progress =
+            ((xp - 300) / 300) * 100;
+
+        nextXP =
+            600 - xp;
+
+    }
+
+    else if (xp >= 100) {
+
+        rank = "Novato";
+
+        progress =
+            ((xp - 100) / 200) * 100;
+
+        nextXP =
+            300 - xp;
+
+    }
+
+    else {
+
+        rank = "Iniciante";
+
+        progress =
+            (xp / 100) * 100;
+
+        nextXP =
+            100 - xp;
+
+    }
+
+
+    document
+        .getElementById("rankName")
+        .textContent = rank;
+
+
+    document
+        .getElementById("rankFill")
+        .style.width =
+        Math.min(progress, 100) + "%";
+
+
+    document
+        .getElementById("rankXP")
+        .textContent =
+        nextXP > 0
+            ? nextXP
+            : "Você chegou ao rank máximo!";
+
+}
+
+
+
+/* =====================================================
+   TAREFAS
+===================================================== */
+
+
+function addTask() {
+
+    const name =
+        document
+        .getElementById("taskName")
+        .value
+        .trim();
+
+
+    const subject =
+        document
+        .getElementById("taskSubject")
+        .value;
+
+
+    const date =
+        document
+        .getElementById("taskDate")
+        .value;
+
+
+    if (!name) {
+
+        alert(
+            "Digite o nome da tarefa!"
+        );
+
+        return;
+
+    }
+
+
+    if (!subject) {
+
+        alert(
+            "Selecione uma matéria!"
+        );
+
+        return;
+
+    }
+
+
+    const task = {
+
+        id: Date.now(),
+
+        name: name,
+
+        subject: subject,
+
+        date: date,
+
+        done: false
+
+    };
+
+
+    tasks.push(task);
+
+
+    saveData();
+
+
+    document
+        .getElementById("taskName")
+        .value = "";
+
+
+    document
+        .getElementById("taskDate")
+        .value = "";
+
+
+    renderTasks();
+
+    updateDashboard();
+
+
+    alert(
+        "✅ Tarefa adicionada!"
+    );
+
+}
+
+
+
+function completeTask(id) {
+
+    const task =
+        tasks.find(
+            task => task.id === id
+        );
+
+
+    if (!task.done) {
+
+        task.done = true;
+
+        xp += 20;
+
+        alert(
+            "🎉 Tarefa concluída! +20 XP"
+        );
+
+    }
+
+
+    saveData();
+
+    renderTasks();
+
+    updateDashboard();
+
+}
+
+
+
+function deleteTask(id) {
+
+    tasks =
+        tasks.filter(
+            task => task.id !== id
+        );
+
+
+    saveData();
+
+    renderTasks();
+
+    updateDashboard();
+
+}
+
+
+
+function renderTasks() {
+
+    const list =
+        document.getElementById(
+            "taskList"
+        );
+
+
+    if (tasks.length === 0) {
+
+        list.innerHTML =
+            '<p class="empty">Nenhuma tarefa cadastrada.</p>';
+
+        return;
+
+    }
+
+
+    list.innerHTML = "";
+
+
+    tasks.forEach(task => {
+
+        const div =
+            document.createElement(
+                "div"
+            );
+
+
+        div.className = "task";
+
+
+        if (task.done) {
+
+            div.classList.add("done");
+
+        }
+
+
+        div.innerHTML = `
+
+            <div class="task-info">
+
+                <strong>
+                    ${escapeHTML(task.name)}
+                </strong>
+
+                <br>
+
+                <small>
+
+                    📚 ${escapeHTML(task.subject)}
+
+                    ${
+                        task.date
+                        ?
+                        " • 📅 " + formatDate(task.date)
+                        :
+                        ""
+                    }
+
+                </small>
+
+            </div>
+
+
+            <div>
+
+                ${
+                    !task.done
+
+                    ?
+
+                    `<button
+                        class="success"
+                        onclick="completeTask(${task.id})">
+
+                        ✓ Concluir
+
+                    </button>`
+
+                    :
+
+                    "✅ Concluída"
+                }
+
+
+                <button
+                    class="danger"
+                    onclick="deleteTask(${task.id})">
+
+                    🗑️
+
+                </button>
+
+            </div>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+}
+
+
+
+/* =====================================================
+   MATÉRIAS
+===================================================== */
+
+
+function addSubject() {
+
+    const name =
+        document
+        .getElementById("subjectName")
+        .value
+        .trim();
+
+
+    if (!name) {
+
+        alert(
+            "Digite o nome da matéria!"
+        );
+
+        return;
+
+    }
+
+
+    const subject = {
+
+        id: Date.now(),
+
+        name: name,
+
+        notes: "",
+
+        photo: ""
+
+    };
+
+
+    subjects.push(subject);
+
+
+    saveData();
+
+
+    document
+        .getElementById("subjectName")
+        .value = "";
+
+
+    renderSubjects();
+
+    updateSubjectSelect();
+
+
+    alert(
+        "📚 Matéria adicionada!"
+    );
+
+}
+
+
+
+function deleteSubject(id) {
+
+    const confirmDelete =
+        confirm(
+            "Tem certeza que deseja excluir esta matéria?"
+        );
+
+
+    if (!confirmDelete) {
+        return;
+    }
+
+
+    subjects =
+        subjects.filter(
+            subject => subject.id !== id
+        );
+
+
+    saveData();
+
+
+    renderSubjects();
+
+    updateSubjectSelect();
+
+}
+
+
+
+function saveNotes(id) {
+
+    const subject =
+        subjects.find(
+            subject => subject.id === id
+        );
+
+
+    if (!subject) {
+        return;
+    }
+
+
+    const textarea =
+        document.getElementById(
+            "notes-" + id
+        );
+
+
+    subject.notes =
+        textarea.value;
+
+
+    saveData();
+
+
+    alert(
+        "📝 Anotações salvas!"
+    );
+
+}
+
+
+
+function addPhoto(id, input) {
+
+    const file =
+        input.files[0];
+
+
+    if (!file) {
+        return;
+    }
+
+
+    if (!file.type.startsWith("image/")) {
+
+        alert(
+            "Escolha uma imagem."
+        );
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload = function(event) {
+
+        const subject =
+            subjects.find(
+                subject => subject.id === id
+            );
+
+
+        if (!subject) {
+            return;
+        }
+
+
+        subject.photo =
+            event.target.result;
+
+
+        saveData();
+
+
+        renderSubjects();
+
+    };
+
+
+    reader.readAsDataURL(file);
+
+}
+
+
+
+function removePhoto(id) {
+
+    const subject =
+        subjects.find(
+            subject => subject.id === id
+        );
+
+
+    if (!subject) {
+        return;
+    }
+
+
+    subject.photo = "";
+
+
+    saveData();
+
+
+    renderSubjects();
+
+}
+
+
+
+function renderSubjects() {
+
+    const list =
+        document.getElementById(
+            "subjectList"
+        );
+
+
+    if (subjects.length === 0) {
+
+        list.innerHTML = `
+
+            <div
+                class="card"
+                style="grid-column:1/-1">
+
+                <p class="empty">
+
+                    📚 Você ainda não adicionou
+                    nenhuma matéria.
+
+                    <br><br>
+
+                    Adicione sua primeira matéria
+                    acima!
+
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    list.innerHTML = "";
+
+
+    subjects.forEach(subject => {
+
+        const div =
+            document.createElement(
+                "div"
+            );
+
+
+        div.className =
+            "subject-card";
+
+
+        div.innerHTML = `
+
+            <h3>
+                📚 ${escapeHTML(subject.name)}
+            </h3>
+
+
+            <label>
+                📝 Anotações
+            </label>
+
+
+            <textarea
+                id="notes-${subject.id}"
+                placeholder="Escreva aqui suas anotações da aula..."
+            >${escapeHTML(subject.notes)}</textarea>
+
+
+            <button
+                class="primary"
+                onclick="saveNotes(${subject.id})">
+
+                💾 Salvar anotações
+
+            </button>
+
+
+            <div class="photo-area">
+
+                <strong>
+                    📸 Foto do quadro
+                </strong>
+
+
+                ${
+                    subject.photo
+
+                    ?
+
+                    `
+
+                    <img
+                        src="${subject.photo}"
+                        alt="Foto do quadro">
+
+
+                    <button
+                        class="danger"
+                        style="margin-top:10px"
+                        onclick="removePhoto(${subject.id})">
+
+                        🗑️ Remover foto
+
+                    </button>
+
+                    `
+
+                    :
+
+                    `
+
+                    <div class="photo-placeholder">
+
+                        Nenhuma foto adicionada.
+
+                    </div>
+
+                    `
+                }
+
+
+                <input
+                    type="file"
+                    accept="image/*"
+                    onchange="addPhoto(${subject.id}, this)">
+
+            </div>
+
+
+            <button
+                class="danger"
+                style="margin-top:15px"
+                onclick="deleteSubject(${subject.id})">
+
+                🗑️ Excluir matéria
+
+            </button>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+}
+
+
+
+function updateSubjectSelect() {
+
+    const select =
+        document.getElementById(
+            "taskSubject"
+        );
+
+
+    select.innerHTML = `
+
+        <option value="">
+            Selecione uma matéria
+        </option>
+
+    `;
+
+
+    subjects.forEach(subject => {
+
+        const option =
+            document.createElement(
+                "option"
+            );
+
+
+        option.value =
+            subject.name;
+
+
+        option.textContent =
+            subject.name;
+
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+
+function updateDashboard() {
+
+    document
+        .getElementById("xpDisplay")
+        .textContent = xp;
+
+
+    document
+        .getElementById("taskCount")
+        .textContent =
+        tasks.length;
+
+
+    const completed =
+        tasks.filter(
+            task => task.done
+        ).length;
+
+
+    let percentage = 0;
+
+
+    if (tasks.length > 0) {
+
+        percentage =
+            Math.round(
+                (completed / tasks.length) * 100
+            );
+
+    }
+
+
+    document
+        .getElementById("progressText")
+        .textContent =
+        percentage;
+
+
+    document
+        .getElementById("progressBar")
+        .style.width =
+        percentage + "%";
+
+
+    const nextTask =
+        document.getElementById(
+            "nextTask"
+        );
+
+
+    const pending =
+        tasks.find(
+            task => !task.done
+        );
+
+
+    if (!pending) {
+
+        nextTask.innerHTML =
+            '<p class="empty">🎉 Nenhuma tarefa pendente!</p>';
+
+    }
+
+    else {
+
+        nextTask.innerHTML = `
+
+            <strong>
+                ${escapeHTML(pending.name)}
+            </strong>
+
+            <p style="margin-top:8px">
+                📚 ${escapeHTML(pending.subject)}
+            </p>
+
+
+            ${
+                pending.date
+
+                ?
+
+                `<p style="margin-top:5px">
+                    📅 Entrega: ${formatDate(pending.date)}
+                </p>`
+
+                :
+
+                ""
+
+            }
+
+        `;
+
+    }
+
+
+    updateRank();
+
+}
+
+
+
+/* =====================================================
+   CRONÔMETRO
+===================================================== */
+
+
+let timeLeft =
+    25 * 60;
+
+
+let timer = null;
+
+
+
+function updateTimer() {
+
+    const minutes =
+        Math.floor(
+            timeLeft / 60
+        );
+
+
+    const seconds =
+        timeLeft % 60;
+
+
+    document
+        .getElementById(
+            "timerDisplay"
+        )
+        .textContent =
+
+        String(minutes)
+        .padStart(2, "0")
+
+        +
+
+        ":"
+
+        +
+
+        String(seconds)
+        .padStart(2, "0");
+
+}
+
+
+
+function startTimer() {
+
+    if (timer !== null) {
+        return;
+    }
+
+
+    timer =
+        setInterval(() => {
+
+            if (timeLeft > 0) {
+
+                timeLeft--;
+
+                updateTimer();
+
+            }
+
+            else {
+
+                clearInterval(timer);
+
+                timer = null;
+
+
+                xp += 30;
+
+
+                saveData();
+
+                updateDashboard();
+
+
+                alert(
+                    "🎉 Período de foco concluído! +30 XP"
+                );
+
+            }
+
+        }, 1000);
+
+}
+
+
+
+function pauseTimer() {
+
+    clearInterval(timer);
+
+    timer = null;
+
+}
+
+
+
+function resetTimer() {
+
+    clearInterval(timer);
+
+    timer = null;
+
+
+    timeLeft =
+        25 * 60;
+
+
+    updateTimer();
+
+}
+
+
+
+/* =====================================================
+   QUIZ
+===================================================== */
+
+
+function answerQuiz(correct) {
+
+    const result =
+        document.getElementById(
+            "quizResult"
+        );
+
+
+    if (correct) {
+
+        result.textContent =
+            "🎉 Acertou! +10 XP";
+
+
+        xp += 10;
+
+    }
+
+    else {
+
+        result.textContent =
+            "❌ Ops! A resposta correta era 30.";
+
+    }
+
+
+    saveData();
+
+    updateDashboard();
+
+}
+
+
+
+/* =====================================================
+   NOTIFICAÇÕES
+===================================================== */
+
+
+function requestNotifications() {
+
+    if (!("Notification" in window)) {
+
+        alert(
+            "Seu navegador não suporta notificações."
+        );
+
+        return;
+
+    }
+
+
+    Notification
+        .requestPermission()
+        .then(permission => {
+
+            updateNotificationStatus();
+
+
+            if (permission === "granted") {
+
+                new Notification(
+                    "📚 StudyUp",
+                    {
+                        body:
+                        "Notificações ativadas! Vou te lembrar das suas tarefas."
+                    }
+                );
+
+            }
+
+        });
+
+}
+
+
+
+function updateNotificationStatus() {
+
+    const status =
+        document.getElementById(
+            "notificationStatus"
+        );
+
+
+    if (!("Notification" in window)) {
+
+        status.textContent =
+            "❌ Seu navegador não suporta notificações.";
+
+        return;
+
+    }
+
+
+    if (Notification.permission === "granted") {
+
+        status.textContent =
+            "✅ Notificações estão ativadas.";
+
+    }
+
+    else if (
+        Notification.permission === "denied"
+    ) {
+
+        status.textContent =
+            "❌ Notificações foram bloqueadas no navegador.";
+
+    }
+
+    else {
+
+        status.textContent =
+            "🔔 Clique no botão para ativar as notificações.";
+
+    }
+
+}
+
+
+
+function checkTaskNotifications() {
+
+    if (
+        !("Notification" in window) ||
+        Notification.permission !== "granted"
+    ) {
+
+        return;
+
+    }
+
+
+    const today =
+        new Date();
+
+
+    today.setHours(
+        0, 0, 0, 0
+    );
+
+
+    tasks.forEach(task => {
+
+        if (
+            task.done ||
+            !task.date
+        ) {
+
+            return;
+
+        }
+
+
+        const due =
+            new Date(
+                task.date + "T00:00:00"
+            );
+
+
+        const difference =
+            Math.ceil(
+                (due - today) /
+                (1000 * 60 * 60 * 24)
+            );
+
+
+        const notificationKey =
+            "notification-" +
+            task.id +
+            "-" +
+            task.date;
+
+
+        if (
+            difference === 1 &&
+            !localStorage.getItem(
+                notificationKey
+            )
+        ) {
+
+            new Notification(
+                "📚 StudyUp",
+                {
+                    body:
+                    "A tarefa '" +
+                    task.name +
+                    "' vence amanhã!"
+                }
+            );
+
+
+            localStorage.setItem(
+                notificationKey,
+                "true"
+            );
+
+        }
+
+
+        if (
+            difference < 0 &&
+            !localStorage.getItem(
+                notificationKey + "-late"
+            )
+        ) {
+
+            new Notification(
+                "⚠️ StudyUp",
+                {
+                    body:
+                    "A tarefa '" +
+                    task.name +
+                    "' está atrasada!"
+                }
+            );
+
+
+            localStorage.setItem(
+                notificationKey + "-late",
+                "true"
+            );
+
+        }
+
+    });
+
+}
+
+
+
+/* =====================================================
+   UTILIDADES
+===================================================== */
+
+
+function formatDate(date) {
+
+    if (!date) {
+        return "";
+    }
+
+
+    const parts =
+        date.split("-");
+
+
+    return (
+        parts[2]
+        +
+        "/"
+        +
+        parts[1]
+        +
+        "/"
+        +
+        parts[0]
+    );
+
+}
+
+
+
+function escapeHTML(text) {
+
+    return String(text)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+
+/* =====================================================
+   INICIALIZAÇÃO
+===================================================== */
+
+
+renderTasks();
+
+renderSubjects();
+
+updateSubjectSelect();
+
+updateDashboard();
+
+updateTimer();
+
+updateNotificationStatus();
+
+
+/*
+    Verifica notificações a cada minuto
+    enquanto o app estiver aberto.
+*/
+
+setInterval(
+    checkTaskNotifications,
+    60000
+);
+
+
+checkTaskNotifications();
+
+
+</script>
+
+</body>
+
+</html>
+```
