@@ -1,0 +1,11 @@
+{
+  "name": "StudyUp",
+  "short_name": "StudyUp",
+  "description": "Seu companheiro de estudos",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#5b5bd6",
+  "orientation": "portrait",
+  "lang": "pt-BR"
+}
